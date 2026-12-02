@@ -111,8 +111,7 @@ export default function GroupInviteCard() {
         ) : (
           <div className="group-reveal">
             <header className="group-intro">
-              <p className="group-eyebrow">UPlate group</p>
-              <h1 className="group-title">{group.name}</h1>
+              <h1 className="group-title">{group.name} UPlate Group</h1>
               {group.description && <p className="group-description">{group.description}</p>}
             </header>
             {group.state !== "open" ? (
