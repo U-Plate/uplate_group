@@ -5,6 +5,7 @@ import BrandHeader from "./BrandHeader.jsx";
 import CardFooter from "./CardFooter.jsx";
 import SignInButtons from "./SignInButtons.jsx";
 import ActionButton from "./ActionButton.jsx";
+import { CheckIcon } from "./Icons.jsx";
 import { useGroupSignIn } from "../useSignIn.js";
 import { auth } from "../firebase.js";
 import { GroupApiError, groupApi } from "../groupApi.js";
@@ -90,54 +91,58 @@ export default function GroupInviteCard() {
   const joined = signIn.completed ?? existing;
 
   return (
-    <article className="competition-page group-page" aria-label="Group invitation">
+    <article className="group-page" aria-label="Group invitation">
       <BrandHeader />
       {beta && (
-        <p className="contest-warning" role="status">
-          Beta test · Use the beta UPlate build and the same sign-in account. Your membership is saved to beta.
+        <p className="group-beta" role="status">
+          <span className="group-beta__tag">Beta</span>
+          Saved to beta. Use the beta UPlate app with the same account.
         </p>
       )}
-      <section className="competition-content" aria-live="polite">
+      <section className="group-body" aria-live="polite">
         {loadError ? (
-          <p className="contest-error" role="alert">{loadError}</p>
+          <div className="group-panel group-panel--notice">
+            <p className="contest-error" role="alert">{loadError}</p>
+          </div>
         ) : !group ? (
           <div className="spinner-wrap"><div className="spinner" /><p className="loading-label">Loading group…</p></div>
         ) : joined ? (
           <JoinedView group={joined.result.group ?? group} membership={joined.result.membership} user={joined.user} platform={platform} />
         ) : (
-          <>
-            <div className="competition-hero">
-              <div className="competition-heading">
-                <p className="competition-status">UPlate group</p>
-                <div className="competition-title-row"><h1>{group.name}</h1></div>
-                {group.description && <p className="competition-subtitle">{group.description}</p>}
-              </div>
-            </div>
+          <div className="group-reveal">
+            <header className="group-intro">
+              <p className="group-eyebrow">UPlate group</p>
+              <h1 className="group-title">{group.name}</h1>
+              {group.description && <p className="group-description">{group.description}</p>}
+            </header>
             {group.state !== "open" ? (
-              <p className="competition-closed">{STATE_MESSAGES[group.state] ?? STATE_MESSAGES.ended}</p>
+              <div className="group-panel group-panel--notice">
+                <p className="group-notice">{STATE_MESSAGES[group.state] ?? STATE_MESSAGES.ended}</p>
+              </div>
             ) : (
-              <section className="competition-signin" aria-labelledby="group-signin-title">
-                <h2 id="group-signin-title">Join the group</h2>
-                <p className="competition-signin-copy">
-                  After you join, we’ll email you a welcome message with a short feedback form.
+              <section className="group-panel" aria-labelledby="group-join-title">
+                <h2 id="group-join-title" className="group-panel__title">Join with your UPlate account</h2>
+                <p className="group-panel__copy">
+                  Sign in with the Apple or Google account you use in UPlate. We’ll email you a short feedback form to start.
                 </p>
                 {group.weeklyEnabled && (
-                  <label className="group-optin">
+                  <label className={`group-optin${weeklyOptIn ? " is-on" : ""}`}>
                     <input
                       type="checkbox"
+                      className="group-optin__input"
                       checked={weeklyOptIn}
                       onChange={(event) => setWeeklyOptIn(event.target.checked)}
                       disabled={signIn.busy}
                     />
-                    <span>
-                      Also send me a weekly feedback email through {formatLocalDay(group.emailEndDate)}. Optional;
-                      unsubscribe anytime.
+                    <span className="group-optin__box" aria-hidden="true"><CheckIcon /></span>
+                    <span className="group-optin__text">
+                      <span className="group-optin__label">Weekly check-ins</span>
+                      <span className="group-optin__hint">
+                        A short feedback email each week through {formatLocalDay(group.emailEndDate)}. Optional, and you can stop anytime.
+                      </span>
                     </span>
                   </label>
                 )}
-                <p className="competition-account-note">
-                  Sign in with the Apple or Google account you’ll use in UPlate.
-                </p>
                 {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
                 <SignInButtons
                   {...signIn}
@@ -152,7 +157,7 @@ export default function GroupInviteCard() {
                 />
               </section>
             )}
-          </>
+          </div>
         )}
       </section>
       <CardFooter />
@@ -163,23 +168,23 @@ export default function GroupInviteCard() {
 function JoinedView({ group, membership, user, platform }) {
   const account = user?.email;
   return (
-    <div className="competition-ready">
-      <div className="competition-hero">
-        <div className="competition-heading">
-          <h1 className="competition-ready-title">You’ve joined {group.name}</h1>
-          <p className="competition-subtitle">
-            Check your inbox for a welcome email with a short feedback form.
-            {membership?.weeklyOptIn && ` We’ll also check in weekly through ${formatLocalDay(group.emailEndDate)}.`}
-          </p>
-        </div>
-      </div>
-      <section className="competition-ready-next" aria-labelledby="group-next-title">
-        <h2 id="group-next-title">Get UPlate</h2>
-        <p className="competition-signin-copy">
-          Download UPlate and sign in with the same account{account ? ` (${account})` : ""}. Signing in with a
-          different Apple or Google account creates a separate UPlate account.
+    <div className="group-reveal">
+      <header className="group-intro">
+        <span className="group-done" aria-hidden="true"><CheckIcon /></span>
+        <p className="group-eyebrow">{group.name}</p>
+        <h1 className="group-title">You’re in</h1>
+        <p className="group-description">
+          Check your inbox for a welcome email with a short feedback form.
+          {membership?.weeklyOptIn && ` We’ll also check in weekly through ${formatLocalDay(group.emailEndDate)}.`}
         </p>
-        <div className="actions">
+      </header>
+      <section className="group-panel" aria-labelledby="group-next-title">
+        <h2 id="group-next-title" className="group-panel__title">Get UPlate</h2>
+        <p className="group-panel__copy">
+          Download the app and sign in with the same account{account ? <> (<strong className="group-account">{account}</strong>)</> : ""}.
+          A different Apple or Google account creates a separate UPlate account.
+        </p>
+        <div className="actions group-stores">
           {storeLinksFor(platform).map((link, i) => (
             <ActionButton key={link.store} href={link.href} label={link.label} variant={i === 0 ? "primary" : "secondary"} external />
           ))}

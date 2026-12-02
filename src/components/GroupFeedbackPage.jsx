@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import BrandHeader from "./BrandHeader.jsx";
 import CardFooter from "./CardFooter.jsx";
+import { CheckIcon } from "./Icons.jsx";
 import { GroupApiError, groupApi } from "../groupApi.js";
 import { tokenFromHash } from "../groupLinks.js";
 
@@ -58,57 +59,61 @@ export default function GroupFeedbackPage() {
     }
   }
 
-  const title = form
-    ? form.kind === "initial" ? `${form.groupName}: first impressions` : `${form.groupName}: week ${form.period}`
-    : "Feedback";
 
   return (
-    <article className="competition-page group-page" aria-label="Feedback form">
+    <article className="group-page" aria-label="Feedback form">
       <BrandHeader />
-      <section className="competition-content" aria-live="polite">
+      <section className="group-body" aria-live="polite">
         {status === "loading" && (
           <div className="spinner-wrap"><div className="spinner" /><p className="loading-label">Loading questions…</p></div>
         )}
-        {status === "invalid" && <p className="contest-error" role="alert">{INVALID}</p>}
-        {status === "error" && (
-          <p className="contest-error" role="alert">We couldn't load this form. Check your connection and try again.</p>
+        {status === "invalid" && (
+          <div className="group-panel group-panel--notice"><p className="contest-error" role="alert">{INVALID}</p></div>
         )}
-        {(status === "done" || status === "already") && (
-          <div className="competition-hero">
-            <div className="competition-heading">
-              <h1 className="competition-ready-title">Thank you!</h1>
-              <p className="competition-subtitle">
-                {status === "already" ? "We already have your answers for this check-in." : "Your answers were sent to the UPlate team."}
-              </p>
-            </div>
+        {status === "error" && (
+          <div className="group-panel group-panel--notice">
+            <p className="contest-error" role="alert">We couldn't load this form. Check your connection and try again.</p>
           </div>
         )}
+        {(status === "done" || status === "already") && (
+          <header className="group-intro group-reveal">
+            <span className="group-done" aria-hidden="true"><CheckIcon /></span>
+            {form && <p className="group-eyebrow">{form.groupName}</p>}
+            <h1 className="group-title">Thank you</h1>
+            <p className="group-description">
+              {status === "already" ? "We already have your answers for this check-in." : "Your answers were sent to the UPlate team."}
+            </p>
+          </header>
+        )}
         {form && (status === "ready" || status === "submitting") && (
-          <form className="group-feedback" onSubmit={submit} noValidate>
-            <div className="competition-hero">
-              <div className="competition-heading">
-                <p className="competition-status">Feedback</p>
-                <div className="competition-title-row"><h1>{title}</h1></div>
-                {form.introduction && <p className="competition-subtitle group-pre">{form.introduction}</p>}
-              </div>
+          <form className="group-reveal" onSubmit={submit} noValidate>
+            <header className="group-intro">
+              <p className="group-eyebrow">{form.groupName}</p>
+              <h1 className="group-title">{form.kind === "initial" ? "First impressions" : `Week ${form.period} check-in`}</h1>
+              {form.introduction && <p className="group-description group-pre">{form.introduction}</p>}
+            </header>
+            <div className="group-panel group-feedback">
+              {form.questions.map((q, index) => (
+                <label key={q.id} className="group-question">
+                  <span className="group-question__prompt">
+                    <span className="group-question__number">{index + 1}</span>
+                    {q.prompt}
+                  </span>
+                  <textarea
+                    className="group-textarea"
+                    rows={3}
+                    maxLength={2000}
+                    value={answers[q.id] ?? ""}
+                    disabled={status === "submitting"}
+                    onChange={(e) => setAnswers((current) => ({ ...current, [q.id]: e.target.value }))}
+                  />
+                </label>
+              ))}
+              {error && <p className="contest-error" role="alert">{error}</p>}
+              <button className="group-button" type="submit" disabled={status === "submitting"}>
+                {status === "submitting" ? "Sending…" : "Send feedback"}
+              </button>
             </div>
-            {form.questions.map((q) => (
-              <label key={q.id} className="group-question">
-                <span>{q.prompt}</span>
-                <textarea
-                  className="contest-input"
-                  rows={3}
-                  maxLength={2000}
-                  value={answers[q.id] ?? ""}
-                  disabled={status === "submitting"}
-                  onChange={(e) => setAnswers((current) => ({ ...current, [q.id]: e.target.value }))}
-                />
-              </label>
-            ))}
-            {error && <p className="contest-error" role="alert">{error}</p>}
-            <button className="contest-button" type="submit" disabled={status === "submitting"}>
-              {status === "submitting" ? "Sending…" : "Send feedback"}
-            </button>
           </form>
         )}
       </section>

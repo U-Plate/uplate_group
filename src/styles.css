@@ -594,86 +594,282 @@ a {
   font-weight: 600;
 }
 
-/* Native competition detail layout, scoped to invitation pages. */
-body:has(.competition-page) { background: linear-gradient(165deg, oklch(98% 0.012 260), oklch(91% 0.045 260)); align-items: flex-start; padding: 28px 20px; }
-.shell:has(.competition-page) { max-width: 520px; }
-.competition-page { width: 100%; color: oklch(16% 0.008 260); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
-.competition-page .brand-header { margin-bottom: 28px; }
-.competition-page .brand-name { color: inherit; font-size: 19px; }
-.competition-page .brand-line { font-size: 11px; }
-.competition-content { display: flex; flex-direction: column; }
-.competition-hero { background: oklch(99.9% 0.001 260); border: 1px solid oklch(91% 0.006 260); border-radius: 24px; overflow: hidden; }
-.competition-heading { padding: 24px 20px; }
-.competition-status { color: oklch(54% 0.08 260); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 14px; }
-.competition-title-row { display: flex; align-items: center; gap: 16px; }
-.competition-title-row h1 { flex: 1; min-width: 0; font-size: 30px; font-weight: 800; line-height: 1.16; letter-spacing: -.035em; overflow-wrap: anywhere; margin: 0; }
-.competition-logo { width: 88px; height: 88px; flex-shrink: 0; object-fit: contain; border-radius: 50%; border: 1px solid oklch(92% 0.005 260); background: oklch(99.9% 0.001 260); }
-.competition-subtitle { font-size: 15px; line-height: 1.45; margin: 15px 0 0; }
-.competition-prize { display: flex; align-items: center; gap: 16px; margin: 0 20px; padding: 22px 0; border-top: 1px solid oklch(91% 0.006 260); }
-.competition-prize svg { width: 30px; height: 30px; color: var(--accent); flex-shrink: 0; }
-.competition-prize p { font-size: 14px; margin: 0 0 4px; }
-.competition-prize h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.025em; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
-.competition-facts { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 25px 16px 28px; border-bottom: 1px solid var(--accent-line); }
-.competition-facts > div { flex: 1; }
-.competition-facts dt { font-size: 13px; margin-bottom: 6px; }
-.competition-facts dd { font-size: 20px; font-weight: 750; margin: 0; letter-spacing: -.02em; }
-.competition-signin { padding: 26px 4px 0; }
-.competition-signin h2 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
-.competition-signin-copy { font-size: 15px; line-height: 1.5; margin: 0; }
-.competition-account-note { color: oklch(45% 0.035 260); font-size: 13px; line-height: 1.5; margin: 16px 0 0; }
-.competition-page .oauth-button { min-height: 50px; border-radius: 15px; }
-.competition-page .oauth-button:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
-.competition-page .contest-error { margin-top: 12px; }
-.competition-page .card-footer { margin-top: 28px; }
-.competition-closed { text-align: center; padding: 20px 0; font-weight: 600; }
-@media (max-width: 360px) {
-  body:has(.competition-page) { padding: 20px 14px; }
-  .competition-title-row h1 { font-size: 26px; }
-  .competition-logo { width: 66px; height: 66px; }
-  .competition-heading { padding: 20px 16px; }
-  .competition-prize { margin: 0 16px; }
+/* ============ Group pages (group.u-plate.com) ============ */
+/* Light, calm, phone-first. One panel holds the action on every page; the
+   group's own name and copy sit directly on the page above it. */
+
+.group-page {
+  --gp-ink: oklch(21% 0.025 262);
+  --gp-ink-soft: oklch(41% 0.03 262);
+  --gp-ink-muted: oklch(53% 0.025 262);
+  --gp-accent: oklch(52% 0.1 262);
+  --gp-accent-line: oklch(80% 0.05 262);
+  --gp-accent-soft: oklch(94.5% 0.024 262);
+  --gp-line: oklch(90.5% 0.012 262);
+  --gp-fill: oklch(97.4% 0.007 262);
+  --gp-surface: oklch(99.6% 0.003 262);
+  --gp-button: oklch(23% 0.025 262);
+  --gp-button-hover: oklch(31% 0.035 262);
+  --gp-error: oklch(53% 0.17 25);
+  --gp-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  width: 100%;
+  color: var(--gp-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+}
+body:has(.group-page) {
+  background: linear-gradient(172deg, oklch(98.6% 0.01 262), oklch(93.5% 0.032 262));
+  align-items: flex-start;
+  padding: 28px 20px 36px;
+}
+.shell:has(.group-page) { max-width: 480px; }
+
+.group-page .brand-header { justify-content: flex-start; margin-bottom: 32px; padding-left: 4px; }
+.group-page .brand-name { color: inherit; font-size: 19px; }
+.group-page .brand-line { font-size: 11px; }
+.group-page .card-footer { margin-top: 36px; }
+
+/* Beta notice: a quiet tag, not an alert. */
+.group-beta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 14px;
+  background: var(--gp-accent-soft);
+  color: var(--gp-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.group-beta__tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gp-accent);
+  color: var(--gp-surface);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.competition-ready-mark {
+/* Intro: the group itself, set on the page. */
+.group-intro { padding: 0 4px; margin-bottom: 24px; }
+.group-eyebrow {
+  margin: 0 0 10px;
+  color: var(--gp-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.group-title {
+  margin: 0;
+  font-size: clamp(30px, 8.4vw, 38px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.group-description {
+  max-width: 60ch;
+  margin: 12px 0 0;
+  color: var(--gp-ink-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.group-done {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 20px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
   border-radius: 50%;
-  background: oklch(93% 0.035 260);
-  color: oklch(48% 0.09 260);
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
 }
-.competition-ready-mark svg { width: 25px; height: 25px; }
-.competition-ready-title {
-  margin: 0;
-  font-size: 30px;
-  line-height: 1.16;
-  font-weight: 800;
-  letter-spacing: -.035em;
-}
-.competition-ready-summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 20px;
-  padding: 22px 0;
-  border-top: 1px solid oklch(91% 0.006 260);
-}
-.competition-ready-summary .competition-logo { width: 60px; height: 60px; }
-.competition-ready-summary > div { min-width: 0; }
-.competition-ready-summary h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.competition-ready-summary p { margin: 6px 0 0; font-size: 13px; color: oklch(45% 0.035 260); }
-.competition-ready-next { padding: 26px 4px 0; }
-.competition-ready-next h2 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
-.competition-ready-next .actions { margin-top: 22px; }
-.competition-ready-next .action--primary { background: oklch(19% 0.012 260); border-radius: 16px; box-shadow: none; }
-.competition-ready-next .action--primary:hover { background: oklch(27% 0.025 260); }
+.group-done svg { width: 22px; height: 22px; }
 
-/* User groups (group.u-plate.com) */
-.group-optin { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; font-size: 14px; line-height: 1.45; cursor: pointer; }
-.group-optin input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
-.group-feedback { display: flex; flex-direction: column; gap: 18px; }
-.group-question { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
-.group-question textarea { resize: vertical; font-family: inherit; font-weight: 400; }
+/* Panel: the one place the action lives. */
+.group-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 20px;
+  border: 1px solid var(--gp-line);
+  border-radius: 24px;
+  background: var(--gp-surface);
+}
+.group-panel--notice { padding: 20px; }
+.group-panel__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.group-panel__copy {
+  margin: 6px 0 0;
+  color: var(--gp-ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.group-notice { margin: 0; color: var(--gp-ink-soft); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.group-account { color: var(--gp-ink); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Weekly opt-in: the whole row is the tap target. */
+.group-optin {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--gp-line);
+  border-radius: 16px;
+  background: var(--gp-fill);
+  cursor: pointer;
+  transition: background-color 200ms var(--gp-ease), border-color 200ms var(--gp-ease);
+}
+.group-optin:hover { border-color: var(--gp-accent-line); }
+.group-optin.is-on { border-color: var(--gp-accent-line); background: var(--gp-accent-soft); }
+.group-optin:has(.group-optin__input:focus-visible) { outline: 3px solid var(--gp-accent); outline-offset: 2px; }
+.group-optin:has(.group-optin__input:disabled) { opacity: 0.6; cursor: default; }
+.group-optin__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.group-optin__box {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid oklch(72% 0.03 262);
+  border-radius: 7px;
+  background: var(--gp-surface);
+  color: var(--gp-surface);
+  transition: background-color 160ms var(--gp-ease), border-color 160ms var(--gp-ease);
+}
+.group-optin__box svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 160ms var(--gp-ease), transform 220ms var(--gp-ease);
+}
+.group-optin.is-on .group-optin__box { border-color: var(--gp-accent); background: var(--gp-accent); }
+.group-optin.is-on .group-optin__box svg { opacity: 1; transform: scale(1); }
+.group-optin__label { display: block; font-size: 15px; font-weight: 650; line-height: 1.35; }
+.group-optin__hint { display: block; margin-top: 2px; color: var(--gp-ink-muted); font-size: 13.5px; line-height: 1.45; }
+
+/* Sign-in buttons and their notes, inside the panel. */
+.group-page .oauth-buttons { margin-top: 20px; }
+.group-page .oauth-button { min-height: 52px; border-radius: 16px; }
+.group-page .oauth-button:focus-visible { outline: 3px solid var(--gp-accent); outline-offset: 3px; }
+.group-page .contest-warning { margin-top: 14px; color: var(--gp-ink-soft); font-size: 13px; line-height: 1.45; }
+.group-page .contest-warning p { margin: 0; }
+.group-page .contest-error { margin: 16px 0 0; color: var(--gp-error); font-size: 14px; font-weight: 600; line-height: 1.45; }
+.group-panel--notice .contest-error { margin: 0; }
+
+/* Buttons owned by the group pages. */
+.group-button,
+.group-page .contest-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--gp-button);
+  color: var(--gp-surface);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 180ms var(--gp-ease), transform 140ms var(--gp-ease);
+}
+.group-page .contest-button { min-height: 44px; margin-top: 10px; font-size: 14px; }
+.group-button:hover:not(:disabled),
+.group-page .contest-button:hover:not(:disabled) { background: var(--gp-button-hover); }
+.group-button:active:not(:disabled) { transform: scale(0.985); }
+.group-button:focus-visible,
+.group-page .contest-button:focus-visible { outline: 3px solid var(--gp-accent); outline-offset: 3px; }
+.group-button:disabled,
+.group-page .contest-button:disabled { background: oklch(89% 0.01 262); color: var(--gp-ink-muted); cursor: default; }
+.group-button--quiet { border: 1px solid var(--gp-line); background: var(--gp-surface); color: var(--gp-ink); }
+.group-button--quiet:hover:not(:disabled) { background: var(--gp-fill); }
+
+/* After joining: app store links. */
+.group-stores { margin-top: 20px; }
+.group-stores .action { border-radius: 16px; }
+.group-stores .action--primary { background: var(--gp-button); color: var(--gp-surface); box-shadow: none; }
+.group-stores .action--primary:hover { background: var(--gp-button-hover); box-shadow: none; }
+.group-stores .action--secondary { background: var(--gp-surface); border-color: var(--gp-line); box-shadow: none; }
+.group-stores .action--secondary:hover { border-color: var(--gp-accent-line); box-shadow: none; }
+
+/* Feedback form. */
+.group-feedback { gap: 22px; }
+.group-question { display: flex; flex-direction: column; gap: 10px; }
+.group-question__prompt { display: flex; gap: 10px; font-size: 15.5px; font-weight: 650; line-height: 1.4; }
+.group-question__number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.5px;
+  border-radius: 50%;
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.group-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: var(--gp-fill);
+  color: var(--gp-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 160ms var(--gp-ease), background-color 160ms var(--gp-ease);
+}
+.group-textarea:focus { outline: none; border-color: var(--gp-accent); background: var(--gp-surface); }
+.group-textarea:disabled { opacity: 0.6; }
+.group-feedback .group-button { margin-top: 2px; }
 .group-pre { white-space: pre-wrap; }
+
+/* Email preferences. */
+.group-status { display: flex; align-items: center; gap: 10px; }
+.group-status__dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: oklch(76% 0.012 262); }
+.group-status__dot.is-on { background: var(--gp-accent); box-shadow: 0 0 0 4px var(--gp-accent-soft); }
+
+/* Content arrives with a short rise once loaded. */
+.group-reveal { animation: group-rise 420ms var(--gp-ease) both; }
+@keyframes group-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group-reveal { animation: none; }
+  .group-optin, .group-optin__box, .group-optin__box svg, .group-button { transition: none; }
+}
+
+@media (max-width: 360px) {
+  body:has(.group-page) { padding: 20px 14px 28px; }
+  .group-panel { padding: 20px 16px 16px; border-radius: 20px; }
+}

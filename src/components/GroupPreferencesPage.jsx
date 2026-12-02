@@ -46,37 +46,51 @@ export default function GroupPreferencesPage() {
   }
 
   return (
-    <article className="competition-page group-page" aria-label="Email preferences">
+    <article className="group-page" aria-label="Email preferences">
       <BrandHeader />
-      <section className="competition-content" aria-live="polite">
+      <section className="group-body" aria-live="polite">
         {status === "loading" && (
           <div className="spinner-wrap"><div className="spinner" /><p className="loading-label">Loading…</p></div>
         )}
-        {status === "invalid" && <p className="contest-error" role="alert">{INVALID}</p>}
-        {status === "error" && <p className="contest-error" role="alert">We couldn't load your preferences. Try again.</p>}
+        {status === "invalid" && (
+          <div className="group-panel group-panel--notice"><p className="contest-error" role="alert">{INVALID}</p></div>
+        )}
+        {status === "error" && (
+          <div className="group-panel group-panel--notice">
+            <p className="contest-error" role="alert">We couldn't load your preferences. Try again.</p>
+          </div>
+        )}
         {prefs && (status === "ready" || status === "saving") && (
-          <div className="competition-hero">
-            <div className="competition-heading">
-              <p className="competition-status">Email preferences</p>
-              <div className="competition-title-row"><h1>{prefs.groupName}</h1></div>
-              <p className="competition-subtitle">
+          <div className="group-reveal">
+            <header className="group-intro">
+              <p className="group-eyebrow">Email preferences</p>
+              <h1 className="group-title">{prefs.groupName}</h1>
+            </header>
+            <section className="group-panel" aria-labelledby="group-weekly-title">
+              <div className="group-status">
+                <span className={`group-status__dot${prefs.weeklyOptIn ? " is-on" : ""}`} aria-hidden="true" />
+                <h2 id="group-weekly-title" className="group-panel__title">
+                  Weekly check-ins are {prefs.weeklyOptIn ? "on" : "off"}
+                </h2>
+              </div>
+              <p className="group-panel__copy">
                 {prefs.weeklyOptIn
-                  ? `You get a weekly feedback email through ${formatLocalDay(prefs.emailEndDate)}.`
+                  ? `You get a short feedback email each week through ${formatLocalDay(prefs.emailEndDate)}.`
                   : changed
-                    ? "Weekly emails are off. You're still a member of the group."
-                    : "Weekly feedback emails are off for this group."}
+                    ? "You won’t get weekly emails. You’re still a member of the group."
+                    : "You don’t get weekly feedback emails for this group."}
               </p>
               {error && <p className="contest-error" role="alert">{error}</p>}
               {prefs.weeklyOptIn ? (
-                <button className="contest-button" type="button" disabled={status === "saving"} onClick={() => update("unsubscribe")}>
-                  Stop weekly emails
+                <button className="group-button group-button--quiet" type="button" disabled={status === "saving"} onClick={() => update("unsubscribe")}>
+                  {status === "saving" ? "Saving…" : "Stop weekly emails"}
                 </button>
               ) : prefs.canResubscribe ? (
-                <button className="contest-button" type="button" disabled={status === "saving"} onClick={() => update("resubscribe")}>
-                  Turn weekly emails back on
+                <button className="group-button" type="button" disabled={status === "saving"} onClick={() => update("resubscribe")}>
+                  {status === "saving" ? "Saving…" : "Turn weekly emails back on"}
                 </button>
               ) : null}
-            </div>
+            </section>
           </div>
         )}
       </section>

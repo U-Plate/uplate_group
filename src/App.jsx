@@ -7,9 +7,11 @@ import GroupPreferencesPage from "./components/GroupPreferencesPage.jsx";
 
 function GroupHome() {
   return (
-    <article className="competition-page group-page">
+    <article className="group-page">
       <BrandHeader />
-      <p className="competition-closed">Open the group link you were sent to join.</p>
+      <div className="group-panel group-panel--notice">
+        <p className="group-notice">Open the group link you were sent to join.</p>
+      </div>
       <CardFooter />
     </article>
   );
