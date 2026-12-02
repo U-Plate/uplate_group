@@ -120,10 +120,7 @@ export default function GroupInviteCard() {
               </div>
             ) : (
               <section className="group-panel" aria-labelledby="group-join-title">
-                <h2 id="group-join-title" className="group-panel__title">Join with your UPlate account</h2>
-                <p className="group-panel__copy">
-                  Sign in with the Apple or Google account you use in UPlate. We’ll email you a short feedback form to start.
-                </p>
+                <h2 id="group-join-title" className="group-panel__title">Join by creating an account</h2>
                 {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
                 <SignInButtons
                   {...signIn}
