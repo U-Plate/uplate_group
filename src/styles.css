@@ -1,0 +1,679 @@
+:root {
+  color-scheme: light;
+  --bg: #DCEDFF;
+  --bg-grad: radial-gradient(120% 80% at 50% -10%, #ffffff 0%, #DCEDFF 55%, #c4dcf6 100%);
+  --surface: #ffffff;
+  --surface-soft: #f3f8ff;
+  --surface-sunken: #eaf2fc;
+  --accent: #94B0DA;
+  --accent-strong: #6f92c5;
+  --slate-indigo: #4E6088;
+  --deep-navy: #3A4C7E;
+  --accent-soft: rgba(148, 176, 218, 0.14);
+  --accent-line: rgba(148, 176, 218, 0.32);
+  --ink: #14213d;
+  --ink-soft: #3b4a6b;
+  --ink-muted: #6f7e9c;
+  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.06);
+  --shadow-md: 0 12px 32px -12px rgba(31, 61, 110, 0.22);
+  --shadow-lg: 0 40px 80px -40px rgba(31, 61, 110, 0.45);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Fraunces", "Georgia", ui-serif, serif;
+
+  /* Provider sign-in buttons. These are fixed by Google's and Apple's brand
+     guidelines, not by the UPlate palette — Google requires the color "G" on a
+     white/neutral fill with a #747775 stroke, Apple allows only a black or
+     white button. Don't re-theme them. */
+  --g-fill: #ffffff;
+  --g-fill-hover: #f2f2f2;
+  --g-stroke: #747775;
+  --g-text: #1f1f1f;
+  --g-font: "Google Sans", "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --a-fill: #000000;
+  --a-fill-hover: #1c1c1e;
+  --a-text: #ffffff;
+  --a-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", ui-sans-serif, sans-serif;
+
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.shell {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ============ Card surface ============ */
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: 36px 32px 28px;
+  background: var(--surface);
+  border: 1px solid rgba(148, 176, 218, 0.35);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(148, 176, 218, 0.18), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.directory-card {
+  padding: 36px 32px 32px;
+}
+
+/* ============ Brand header ============ */
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  object-fit: cover;
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 176, 218, 0.4),
+    var(--shadow-sm);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-line {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ============ Action buttons ============ */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 18px 0 16px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.action__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.action__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.action__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action--primary .action__label {
+  font-size: clamp(13px, 3.8vw, 15px);
+  letter-spacing: -0.01em;
+}
+
+.action__chevron {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  opacity: 0.5;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.action:hover .action__chevron {
+  transform: translateX(2px);
+  opacity: 0.9;
+}
+
+.action--primary {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(20, 33, 61, 0.55);
+}
+
+.action--primary .action__icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.action--primary:hover {
+  background: #0d1730;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -10px rgba(20, 33, 61, 0.6);
+}
+
+.action--secondary {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--accent-line);
+  box-shadow: var(--shadow-sm);
+}
+
+.action--secondary .action__icon {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.action--secondary:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* ============ Card footer ============ */
+
+.card-footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--accent-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-footer span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ Responsive nudges ============ */
+
+@media (min-width: 680px) {
+  body {
+    padding: 56px 24px;
+  }
+
+  .card {
+    padding: 44px 40px 32px;
+  }
+}
+
+.contest-button {
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.contest-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.contest-warning {
+  margin-top: 0 ;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.contest-join-form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contest-button--join {
+  width: 100%;
+  margin-top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============ OAuth sign-in buttons (contest join / friend & referral links) ============ */
+
+.oauth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Deliberately colorless: each brand dictates its own fill, stroke, text color
+   and typeface in the variants below. Both buttons stay the same size so
+   neither provider is less prominent than the other. */
+.oauth-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Google spec: 10px between the "G" and the label */
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  /* 14px stays under half the 48px height — Apple caps radius at 50% */
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.oauth-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.oauth-button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* Apple's mark is taller than it is wide, so at a matched 18px box it reads
+   smaller than the square "G". 20px evens the two out optically. */
+.oauth-button--apple svg {
+  width: 20px;
+  height: 20px;
+}
+
+.oauth-button--google {
+  background-color: var(--g-fill);
+  color: var(--g-text);
+  border-color: var(--g-stroke);
+  font-family: var(--g-font);
+}
+
+.oauth-button--google:hover:not(:disabled) {
+  background-color: var(--g-fill-hover);
+}
+
+.oauth-button--apple {
+  background-color: var(--a-fill);
+  color: var(--a-text);
+  font-family: var(--a-font);
+}
+
+.oauth-button--apple:hover:not(:disabled) {
+  background-color: var(--a-fill-hover);
+}
+
+.oauth-buttons--pitch .oauth-button {
+  padding: 15px 32px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+}
+
+/* The signing-in spinner stands in for the brand mark, so it has to occupy the
+   same 18px box — the page-level .spinner is 56px and would resize the button. */
+.oauth-button .spinner {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+  border-top-color: currentColor;
+  border-left-color: transparent;
+}
+
+.contest-dates {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ============ Contest join confirmation ============ */
+
+.join-success {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 4px;
+  text-align: center;
+}
+
+.join-success__mark {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--deep-navy);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(58, 76, 126, 0.65);
+}
+
+.join-success__mark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.join-success__title {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.join-success__message {
+  max-width: 30ch;
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.join-success__action {
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* ============ Contest tile + spinner ============ */
+.contest-tile {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.spinner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 0;
+  min-height: 120px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--accent-strong);
+  border-left-color: rgba(148, 176, 218, 0.18);
+  animation: spin 1.2s linear infinite;
+  will-change: transform;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  box-shadow: none;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-label {
+  margin-top: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.contest-title {
+  margin: 8px 0 0;
+  color: var(--ink);
+
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 600;
+}
+
+.contest-desc {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  max-width: 36ch;
+  margin: 0;
+  padding-bottom: 18px;
+  white-space: pre-line;
+}
+
+.contest-error {
+  margin: 0;
+  color: #d64545;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Native competition detail layout, scoped to invitation pages. */
+body:has(.competition-page) { background: linear-gradient(165deg, oklch(98% 0.012 260), oklch(91% 0.045 260)); align-items: flex-start; padding: 28px 20px; }
+.shell:has(.competition-page) { max-width: 520px; }
+.competition-page { width: 100%; color: oklch(16% 0.008 260); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+.competition-page .brand-header { margin-bottom: 28px; }
+.competition-page .brand-name { color: inherit; font-size: 19px; }
+.competition-page .brand-line { font-size: 11px; }
+.competition-content { display: flex; flex-direction: column; }
+.competition-hero { background: oklch(99.9% 0.001 260); border: 1px solid oklch(91% 0.006 260); border-radius: 24px; overflow: hidden; }
+.competition-heading { padding: 24px 20px; }
+.competition-status { color: oklch(54% 0.08 260); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 14px; }
+.competition-title-row { display: flex; align-items: center; gap: 16px; }
+.competition-title-row h1 { flex: 1; min-width: 0; font-size: 30px; font-weight: 800; line-height: 1.16; letter-spacing: -.035em; overflow-wrap: anywhere; margin: 0; }
+.competition-logo { width: 88px; height: 88px; flex-shrink: 0; object-fit: contain; border-radius: 50%; border: 1px solid oklch(92% 0.005 260); background: oklch(99.9% 0.001 260); }
+.competition-subtitle { font-size: 15px; line-height: 1.45; margin: 15px 0 0; }
+.competition-prize { display: flex; align-items: center; gap: 16px; margin: 0 20px; padding: 22px 0; border-top: 1px solid oklch(91% 0.006 260); }
+.competition-prize svg { width: 30px; height: 30px; color: var(--accent); flex-shrink: 0; }
+.competition-prize p { font-size: 14px; margin: 0 0 4px; }
+.competition-prize h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.025em; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
+.competition-facts { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 25px 16px 28px; border-bottom: 1px solid var(--accent-line); }
+.competition-facts > div { flex: 1; }
+.competition-facts dt { font-size: 13px; margin-bottom: 6px; }
+.competition-facts dd { font-size: 20px; font-weight: 750; margin: 0; letter-spacing: -.02em; }
+.competition-signin { padding: 26px 4px 0; }
+.competition-signin h2 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
+.competition-signin-copy { font-size: 15px; line-height: 1.5; margin: 0; }
+.competition-account-note { color: oklch(45% 0.035 260); font-size: 13px; line-height: 1.5; margin: 16px 0 0; }
+.competition-page .oauth-button { min-height: 50px; border-radius: 15px; }
+.competition-page .oauth-button:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+.competition-page .contest-error { margin-top: 12px; }
+.competition-page .card-footer { margin-top: 28px; }
+.competition-closed { text-align: center; padding: 20px 0; font-weight: 600; }
+@media (max-width: 360px) {
+  body:has(.competition-page) { padding: 20px 14px; }
+  .competition-title-row h1 { font-size: 26px; }
+  .competition-logo { width: 66px; height: 66px; }
+  .competition-heading { padding: 20px 16px; }
+  .competition-prize { margin: 0 16px; }
+}
+
+.competition-ready-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: oklch(93% 0.035 260);
+  color: oklch(48% 0.09 260);
+}
+.competition-ready-mark svg { width: 25px; height: 25px; }
+.competition-ready-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.competition-ready-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 20px;
+  padding: 22px 0;
+  border-top: 1px solid oklch(91% 0.006 260);
+}
+.competition-ready-summary .competition-logo { width: 60px; height: 60px; }
+.competition-ready-summary > div { min-width: 0; }
+.competition-ready-summary h2 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.competition-ready-summary p { margin: 6px 0 0; font-size: 13px; color: oklch(45% 0.035 260); }
+.competition-ready-next { padding: 26px 4px 0; }
+.competition-ready-next h2 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
+.competition-ready-next .actions { margin-top: 22px; }
+.competition-ready-next .action--primary { background: oklch(19% 0.012 260); border-radius: 16px; box-shadow: none; }
+.competition-ready-next .action--primary:hover { background: oklch(27% 0.025 260); }
+
+/* User groups (group.u-plate.com) */
+.group-optin { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.group-optin input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.group-feedback { display: flex; flex-direction: column; gap: 18px; }
+.group-question { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
+.group-question textarea { resize: vertical; font-family: inherit; font-weight: 400; }
+.group-pre { white-space: pre-wrap; }

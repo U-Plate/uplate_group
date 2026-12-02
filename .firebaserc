@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "boilerfuel-hello-world"
+  },
+  "targets": {
+    "boilerfuel-hello-world": {
+      "hosting": {
+        "group": ["uplate-group"]
+      }
+    }
+  },
+  "etags": {}
+}
