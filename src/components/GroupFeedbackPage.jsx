@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import BrandHeader from "./BrandHeader.jsx";
 import CardFooter from "./CardFooter.jsx";
-import { CheckIcon } from "./Icons.jsx";
 import { GroupApiError, groupApi } from "../groupApi.js";
 import { tokenFromHash } from "../groupLinks.js";
 
@@ -77,7 +76,6 @@ export default function GroupFeedbackPage() {
         )}
         {(status === "done" || status === "already") && (
           <header className="group-intro group-reveal">
-            <span className="group-done" aria-hidden="true"><CheckIcon /></span>
             {form && <p className="group-eyebrow">{form.groupName}</p>}
             <h1 className="group-title">Thank you</h1>
             <p className="group-description">

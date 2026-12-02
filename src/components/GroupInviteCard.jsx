@@ -4,13 +4,13 @@ import { onAuthStateChanged } from "firebase/auth";
 import BrandHeader from "./BrandHeader.jsx";
 import CardFooter from "./CardFooter.jsx";
 import SignInButtons from "./SignInButtons.jsx";
-import ActionButton from "./ActionButton.jsx";
+import StoreBadges from "./StoreBadges.jsx";
 import { CheckIcon } from "./Icons.jsx";
 import { useGroupSignIn } from "../useSignIn.js";
 import { auth } from "../firebase.js";
 import { GroupApiError, groupApi } from "../groupApi.js";
 import { formatLocalDay, sourceFromSearch } from "../groupLinks.js";
-import { getPlatform, storeLinksFor } from "../appLinks.js";
+import { getPlatform } from "../appLinks.js";
 import { isBeta } from "../apiEnvironment.js";
 
 const STATE_MESSAGES = {
@@ -170,25 +170,23 @@ function JoinedView({ group, membership, user, platform }) {
   return (
     <div className="group-reveal">
       <header className="group-intro">
-        <span className="group-done" aria-hidden="true"><CheckIcon /></span>
-        <p className="group-eyebrow">{group.name}</p>
-        <h1 className="group-title">You’re in</h1>
+        <h1 className="group-title">You’ve joined {group.name}</h1>
         <p className="group-description">
-          Check your inbox for a welcome email with a short feedback form.
-          {membership?.weeklyOptIn && ` We’ll also check in weekly through ${formatLocalDay(group.emailEndDate)}.`}
+          We’re emailing you a short feedback form now.
+          {membership?.weeklyOptIn && ` Weekly check-ins follow through ${formatLocalDay(group.emailEndDate)}.`}
         </p>
       </header>
       <section className="group-panel" aria-labelledby="group-next-title">
-        <h2 id="group-next-title" className="group-panel__title">Get UPlate</h2>
+        <h2 id="group-next-title" className="group-panel__title">Get the UPlate app</h2>
         <p className="group-panel__copy">
-          Download the app and sign in with the same account{account ? <> (<strong className="group-account">{account}</strong>)</> : ""}.
-          A different Apple or Google account creates a separate UPlate account.
+          {account ? (
+            <>Sign in with <strong className="group-account">{account}</strong>. </>
+          ) : (
+            "Sign in with the same Apple or Google account. "
+          )}
+          Another account would create a separate UPlate profile.
         </p>
-        <div className="actions group-stores">
-          {storeLinksFor(platform).map((link, i) => (
-            <ActionButton key={link.store} href={link.href} label={link.label} variant={i === 0 ? "primary" : "secondary"} external />
-          ))}
-        </div>
+        <StoreBadges platform={platform} />
       </section>
     </div>
   );
