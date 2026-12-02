@@ -180,11 +180,10 @@ function JoinedView({ group, membership, user, platform }) {
         <h2 id="group-next-title" className="group-panel__title">Get the UPlate app</h2>
         <p className="group-panel__copy">
           {account ? (
-            <>Sign in with <strong className="group-account">{account}</strong>. </>
+            <>Sign in with <strong className="group-account">{account}</strong>.</>
           ) : (
-            "Sign in with the same Apple or Google account. "
+            "Sign in with the same Apple or Google account."
           )}
-          Another account would create a separate UPlate profile.
         </p>
         <StoreBadges platform={platform} />
       </section>
