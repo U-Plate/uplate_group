@@ -36,7 +36,7 @@ export default function GroupInviteCard() {
   const platform = getPlatform();
   const [group, setGroup] = useState(null);
   const [loadError, setLoadError] = useState("");
-  const [weeklyOptIn, setWeeklyOptIn] = useState(false);
+  const [weeklyOptIn, setWeeklyOptIn] = useState(true);
   const [existing, setExisting] = useState(null);
 
   const signIn = useGroupSignIn(`${beta ? "beta:" : ""}${groupId}`, async (action) => {
@@ -125,6 +125,18 @@ export default function GroupInviteCard() {
                 <p className="group-panel__copy">
                   Sign in with the Apple or Google account you use in UPlate. We’ll email you a short feedback form to start.
                 </p>
+                {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
+                <SignInButtons
+                  {...signIn}
+                  onSignIn={(provider) =>
+                    signIn.signIn(provider, {
+                      weeklyOptIn: group.weeklyEnabled ? weeklyOptIn : false,
+                      source: sourceFromSearch(window.location.search) ?? undefined,
+                    })
+                  }
+                  onContinueInTab={signIn.continueInTab}
+                  onRetryApple={signIn.retryApple}
+                />
                 {group.weeklyEnabled && (
                   <label className={`group-optin${weeklyOptIn ? " is-on" : ""}`}>
                     <input
@@ -143,18 +155,6 @@ export default function GroupInviteCard() {
                     </span>
                   </label>
                 )}
-                {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
-                <SignInButtons
-                  {...signIn}
-                  onSignIn={(provider) =>
-                    signIn.signIn(provider, {
-                      weeklyOptIn: group.weeklyEnabled ? weeklyOptIn : false,
-                      source: sourceFromSearch(window.location.search) ?? undefined,
-                    })
-                  }
-                  onContinueInTab={signIn.continueInTab}
-                  onRetryApple={signIn.retryApple}
-                />
               </section>
             )}
           </div>
