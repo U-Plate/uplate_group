@@ -1,3 +1,4 @@
+import {count, observeLanding} from "../traffic.js";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
@@ -61,7 +62,7 @@ export default function GroupInviteCard() {
     }
     groupApi
       .publicGet(groupId)
-      .then((result) => active && setGroup(result.group))
+      .then((result) => {if(active){setGroup(result.group);observeLanding();}})
       .catch((error) => {
         if (!active) return;
         setLoadError(
@@ -124,11 +125,12 @@ export default function GroupInviteCard() {
                 {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
                 <SignInButtons
                   {...signIn}
-                  onSignIn={(provider) =>
-                    signIn.signIn(provider, {
+                  onSignIn={(provider) => {
+                    count("signin");
+                    return signIn.signIn(provider, {
                       weeklyOptIn: group.weeklyEnabled ? weeklyOptIn : false,
                       source: sourceFromSearch(window.location.search) ?? undefined,
-                    })
+                    });}
                   }
                   onContinueInTab={signIn.continueInTab}
                   onRetryApple={signIn.retryApple}
