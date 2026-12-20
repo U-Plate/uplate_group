@@ -76,7 +76,7 @@ export default function GroupFeedbackPage() {
         )}
         {(status === "done" || status === "already") && (
           <header className="group-intro group-reveal">
-            {form && <p className="group-eyebrow">{form.groupName}</p>}
+            {form && <p className="group-eyebrow">Invited by {form.groupName}</p>}
             <h1 className="group-title">Thank you</h1>
             <p className="group-description">
               {status === "already" ? "We already have your answers for this check-in." : "Your answers were sent to the UPlate team."}
@@ -86,7 +86,7 @@ export default function GroupFeedbackPage() {
         {form && (status === "ready" || status === "submitting") && (
           <form className="group-reveal" onSubmit={submit} noValidate>
             <header className="group-intro">
-              <p className="group-eyebrow">{form.groupName}</p>
+              <p className="group-eyebrow">Invited by {form.groupName}</p>
               <h1 className="group-title">{form.kind === "initial" ? "First impressions" : `Week ${form.period} check-in`}</h1>
               {form.introduction && <p className="group-description group-pre">{form.introduction}</p>}
             </header>

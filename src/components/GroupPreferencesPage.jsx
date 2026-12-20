@@ -63,8 +63,8 @@ export default function GroupPreferencesPage() {
         {prefs && (status === "ready" || status === "saving") && (
           <div className="group-reveal">
             <header className="group-intro">
-              <p className="group-eyebrow">Email preferences</p>
-              <h1 className="group-title">{prefs.groupName}</h1>
+              <p className="group-eyebrow">Invited by {prefs.groupName}</p>
+              <h1 className="group-title">Email preferences</h1>
             </header>
             <section className="group-panel" aria-labelledby="group-weekly-title">
               <div className="group-status">
@@ -77,8 +77,8 @@ export default function GroupPreferencesPage() {
                 {prefs.weeklyOptIn
                   ? `You get a short feedback email each week through ${formatLocalDay(prefs.emailEndDate)}.`
                   : changed
-                    ? "You won’t get weekly emails. You’re still a member of the group."
-                    : "You don’t get weekly feedback emails for this group."}
+                    ? "You won’t get weekly emails. Your UPlate account isn’t affected."
+                    : "You aren’t getting weekly feedback emails."}
               </p>
               {error && <p className="contest-error" role="alert">{error}</p>}
               {prefs.weeklyOptIn ? (

@@ -49,8 +49,8 @@ test("expired, damaged, or foreign actions never silently join a group", () => {
 test("sign-in and group refusals get specific messages", () => {
   assert.match(signInErrorMessage({ code: "auth/popup-blocked" }), /this tab/);
   assert.match(signInErrorMessage({ code: "auth/account-exists-with-different-credential" }), /originally/);
-  assert.match(signInErrorMessage({ code: "group/closed" }), /closed/);
-  assert.match(signInErrorMessage({ code: "group/ended" }), /ended/);
+  assert.match(signInErrorMessage({ code: "group/closed" }), /not accepting|isn’t accepting/);
+  assert.match(signInErrorMessage({ code: "group/ended" }), /expired/);
   assert.match(signInErrorMessage({ code: "group/no-verified-email" }), /verified email/);
   assert.match(signInErrorMessage({ code: "group/unavailable" }), /shortly/);
 });
