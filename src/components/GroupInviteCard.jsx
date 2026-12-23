@@ -1,3 +1,4 @@
+import {count, observeLanding} from "../traffic.js";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
@@ -14,9 +15,9 @@ import { getPlatform } from "../appLinks.js";
 import { isBeta } from "../apiEnvironment.js";
 
 const STATE_MESSAGES = {
-  closed: "Enrollment for this group is closed.",
-  ended: "This group has ended.",
-  archived: "This group is no longer active.",
+  closed: "This invite isn’t accepting new people right now.",
+  ended: "This invite has expired.",
+  archived: "This invite is no longer active.",
 };
 
 // Turn backend refusals into codes signInErrorMessage understands.
@@ -56,18 +57,18 @@ export default function GroupInviteCard() {
     setGroup(null);
     setLoadError("");
     if (!groupId) {
-      setLoadError("Open the group link you were sent.");
+      setLoadError("Open the invite link you were sent.");
       return;
     }
     groupApi
       .publicGet(groupId)
-      .then((result) => active && setGroup(result.group))
+      .then((result) => {if(active){setGroup(result.group);observeLanding();}})
       .catch((error) => {
         if (!active) return;
         setLoadError(
           error instanceof GroupApiError && (error.status === 404 || error.status === 400)
-            ? "This group link is invalid. Check the link and try again."
-            : "We couldn't load this group. Check your connection and try again.",
+            ? "This invite link is invalid. Check the link and try again."
+            : "We couldn’t load this invite. Check your connection and try again.",
         );
       });
     return () => {
@@ -75,7 +76,7 @@ export default function GroupInviteCard() {
     };
   }, [groupId]);
 
-  // Someone who already joined (even after enrollment closed) sees their
+  // Someone who already accepted (even after the invite closed) sees their
   // confirmation and download links again when they return signed in.
   useEffect(() => {
     if (!groupId) return undefined;
@@ -91,7 +92,7 @@ export default function GroupInviteCard() {
   const joined = signIn.completed ?? existing;
 
   return (
-    <article className="group-page" aria-label="Group invitation">
+    <article className="group-page" aria-label="UPlate invitation">
       <BrandHeader />
       {beta && (
         <p className="group-beta" role="status">
@@ -105,13 +106,13 @@ export default function GroupInviteCard() {
             <p className="contest-error" role="alert">{loadError}</p>
           </div>
         ) : !group ? (
-          <div className="spinner-wrap"><div className="spinner" /><p className="loading-label">Loading group…</p></div>
+          <div className="spinner-wrap"><div className="spinner" /><p className="loading-label">Loading invite…</p></div>
         ) : joined ? (
           <JoinedView group={joined.result.group ?? group} membership={joined.result.membership} user={joined.user} platform={platform} />
         ) : (
           <div className="group-reveal">
             <header className="group-intro">
-              <h1 className="group-title">{group.name} UPlate Group</h1>
+              <h1 className="group-title">{group.name} invited you to UPlate</h1>
               {group.description && <p className="group-description">{group.description}</p>}
             </header>
             {group.state !== "open" ? (
@@ -120,15 +121,16 @@ export default function GroupInviteCard() {
               </div>
             ) : (
               <section className="group-panel" aria-labelledby="group-join-title">
-                <h2 id="group-join-title" className="group-panel__title">Join by creating an account</h2>
+                <h2 id="group-join-title" className="group-panel__title">Accept by creating an account</h2>
                 {signIn.error && <p className="contest-error" role="alert">{signIn.error}</p>}
                 <SignInButtons
                   {...signIn}
-                  onSignIn={(provider) =>
-                    signIn.signIn(provider, {
+                  onSignIn={(provider) => {
+                    count("signin");
+                    return signIn.signIn(provider, {
                       weeklyOptIn: group.weeklyEnabled ? weeklyOptIn : false,
                       source: sourceFromSearch(window.location.search) ?? undefined,
-                    })
+                    });}
                   }
                   onContinueInTab={signIn.continueInTab}
                   onRetryApple={signIn.retryApple}
@@ -166,7 +168,7 @@ function JoinedView({ group, membership, user, platform }) {
   return (
     <div className="group-reveal">
       <header className="group-intro">
-        <h1 className="group-title">You’ve joined {group.name}</h1>
+        <h1 className="group-title">Invite accepted</h1>
         <p className="group-description">
           We’re emailing you a short feedback form now.
           {membership?.weeklyOptIn && ` Weekly check-ins follow through ${formatLocalDay(group.emailEndDate)}.`}

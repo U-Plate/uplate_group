@@ -64,17 +64,17 @@ export function signInErrorMessage(error) {
     case "auth/account-exists-with-different-credential":
       return "Use the sign-in method you originally used for UPlate. You can link another method from your account.";
     case "group/closed":
-      return "Enrollment for this group is closed.";
+      return "This invite isn’t accepting new people right now.";
     case "group/ended":
-      return "This group has ended.";
+      return "This invite has expired.";
     case "group/no-verified-email":
       return "This account has no verified email. Sign in with Apple or Google.";
     case "group/unavailable":
-      return "Joining isn't available right now. Please try again shortly.";
+      return "We can’t accept invites right now. Please try again shortly.";
     case "auth/network-request-failed":
       return "Check your connection and try again.";
     default:
-      return "We couldn't finish signing in or joining the group. Try again, or open this link in Safari or Chrome.";
+      return "We couldn’t finish signing in or accepting the invite. Try again, or open this link in Safari or Chrome.";
   }
 }
 
